@@ -1,0 +1,192 @@
+@use "/src/sass/base/variables" as variable;
+@use "/src/sass/tools/mixins" as mixin;
+
+.UpdateForm {
+    @include mixin.flex(center, center, column);
+    gap: 1.5rem;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+
+    @media (max-width: 400px) {
+        padding: 1rem 0.5rem;
+        gap: 1.25rem;
+    }
+
+    &__title {
+        font-size: 2.1875em;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 1rem;
+
+        @media (max-width: 400px) {
+            font-size: 1.5em;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    &__content {
+        @include mixin.flex(center, flex-start);
+        width: 100%;
+        max-width: 1200px;
+        gap: 2rem;
+
+        @media (max-width: 400px) {
+            @include mixin.flex(center, center, column);
+            gap: 1.5rem;
+            max-width: 100%;
+        }
+
+        &--inputs {
+            @include mixin.flex(center, center, column);
+            gap: 1.25rem;
+            flex: 1;
+            min-width: 0; // Prevent flex item from overflowing
+
+            @media (max-width: 400px) {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        &--buttons {
+            @include mixin.flex(center, center, column);
+            gap: 0.875rem;
+            flex-shrink: 0;
+
+            @media (max-width: 400px) {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    }
+
+    // Specific class for member update page buttons (positioned outside content)
+    &__member-buttons {
+        @include mixin.flex(center, center, row);
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 500px;
+        margin-top: 2rem;
+
+        @media (max-width: 400px) {
+            @include mixin.flex(center, center, column);
+            gap: 1rem;
+            max-width: 300px;
+        }
+
+        .CButton {
+            flex: 1;
+            min-width: 140px;
+
+            @media (max-width: 400px) {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    }
+
+    // Style for single action button (like in UpdateForm)
+    >.CButton {
+        margin-top: 1.5rem;
+
+        @media (max-width: 400px) {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+
+    &__files {
+        @include mixin.flex(center, center, column);
+        gap: 1.25rem;
+        width: 100%;
+        max-width: 100%;
+
+        @media (max-width: 400px) {
+            gap: 1rem;
+        }
+
+        &--header {
+            @include mixin.flex(center, center);
+            gap: 1rem;
+            text-align: center;
+
+            @media (max-width: 400px) {
+                @include mixin.flex(center, center, column);
+                gap: 0.75rem;
+            }
+        }
+
+        &--buttons {
+            width: 100%;
+            @include mixin.flex(center, center);
+            gap: 1rem;
+            border-top: 2px solid map-get(variable.$colors, "border");
+            border-bottom: 2px solid map-get(variable.$colors, "border");
+            padding: 1.5rem 0;
+
+            @media (max-width: 400px) {
+                @include mixin.flex(center, center, column);
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .FileButton {
+                border: 2px solid map-get(variable.$colors, "border");
+                border-radius: 0.5rem;
+                background: map-get(variable.$colors, "white");
+                transition: border-color 0.2s, box-shadow 0.2s;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+                &:hover,
+                &:focus {
+                    border-color: map-get(variable.$colors, "primary");
+                    box-shadow: 0 0 0 2px rgba(map-get(variable.$colors, "primary"), 0.15);
+                }
+            }
+        }
+
+        &--text {
+            font-size: 1.5625em;
+            font-weight: 600;
+
+            @media (max-width: 400px) {
+                font-size: 1.25em;
+            }
+        }
+
+        &--img {
+            height: 2.75rem;
+            width: 2.25rem;
+
+            @media (max-width: 400px) {
+                height: 2.25rem;
+                width: 1.875rem;
+            }
+        }
+    }
+
+    .UpdateForm__files--header-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .UpdateForm__modal-close {
+        position: fixed;
+        top: 2.5rem;
+        right: 3.5rem;
+        z-index: 2000;
+        background: none;
+        border: none;
+        font-size: 2.5rem;
+        color: map-get(variable.$colors, "text-secondary");
+        cursor: pointer;
+        transition: color 0.2s;
+
+        &:hover {
+            color: map-get(variable.$colors, "primary");
+        }
+    }
+}

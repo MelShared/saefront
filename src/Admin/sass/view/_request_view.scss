@@ -1,0 +1,11 @@
+@use "/src/sass/base/variables" as variable;
+@use "/src/sass/tools/mixins" as mixin;
+
+.RequestPage {
+  @include mixin.breakpoint(xl){
+    gap: .9375rem;
+  }
+  @include mixin.flex(flex-start, center, column);
+  gap: 2.5rem;
+  padding: 1.875rem;
+}

@@ -1,0 +1,39 @@
+@use "../../tools/mixins" as mixin;
+@use "../../base/variables" as variable;
+
+.PaymentView {
+    @include mixin.flex(flex-start);
+    height: 100vh;
+
+    @include mixin.breakpoint(md) {
+        //@include mixin.flex(flex-start, flex-start, column);
+        height: auto;
+        min-height: 100vh;
+    }
+
+    &__sidebar {
+        height: 100%;
+        //width: 21.0625rem;
+        position: relative;
+
+        @include mixin.breakpoint(md) {
+            //width: 100%;
+            height: auto;
+        }
+    }
+
+    &__content {
+        height: 100%;
+        width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        @include mixin.breakpoint(md) {
+            //width: 100%;
+            height: auto;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+    }
+}

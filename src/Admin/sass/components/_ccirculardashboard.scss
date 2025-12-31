@@ -1,0 +1,47 @@
+@use "/src/sass/tools/mixins" as mixin;
+@use "/src/sass/base/variables" as variable;
+
+.CircularDashboard {
+  @include mixin.breakpoint(xl){
+    height: 23.125rem;
+	width: 100%;
+  }
+  width: 19.1875rem;
+  height: 25.6875rem;
+  border-radius: 0.375rem;
+  padding: 0.9375rem 1rem 0.3125rem 1rem;
+  box-shadow: 0px 3px 5px 0px rgba(84, 82, 82, 1);
+  &__title {
+    color: map-get(variable.$colors, "blue");
+    font-size: 1.25em;
+    text-align: center;
+  }
+  &__details {
+    @include mixin.flex(space-evenly);
+    margin: 0.9375rem 0;
+    height: 65%;
+    &-items{
+      @include mixin.flex(space-evenly);
+    }
+    &-item {
+      text-align: center;
+      @include mixin.flex(center, center, column);
+      gap: .625rem;
+    }
+    &-value {
+      font-size: 1.875em;
+      font-weight: 600;
+    }
+    &-label {
+      font-size: 0.75em;
+    }
+  }
+}
+
+.advanced {
+  color: #007e95;
+}
+
+.payment {
+  color: #0ed6d6;
+}

@@ -1,0 +1,58 @@
+@use "../../tools/mixins" as mixin;
+@use "../../base/variables" as variable;
+
+.PaymentOptions {
+    height: 100vh;
+
+    &__header {
+        @include mixin.flex(flex-end, center);
+        margin-top: 1.875rem;
+        padding: 1.25rem;
+
+        &--img {
+            height: 3rem;
+            width: 18rem;
+            margin-left: 2.3rem;
+        }
+    }
+
+    &__section {
+        @include mixin.flex(center, center, column);
+        padding: 1.25rem 0 0 0;
+        gap: 1.5rem;
+        text-align: center;
+
+        &--h2 {
+            line-height: 2.1875rem;
+            font-size: 2.1875em;
+        }
+
+        &--span {
+            font-size: 1.25em;
+            color: map-get(variable.$colors, "primary");
+        }
+    }
+
+    &__options {
+        @include mixin.grid(300px, 1rem, center);
+
+        @include mixin.breakpoint(xxl) {
+            justify-items: center;
+            overflow-y: auto;
+            padding-top: 3.125rem;
+        }
+
+        @include mixin.breakpoint(xxs) {
+            height: 100%;
+        }
+
+        padding: 0.625rem 9.375rem 3.125rem 9.375rem;
+
+        @include mixin.breakpoint(xs) {
+            padding: 0;
+        }
+
+        height: 80%;
+        flex-wrap: wrap;
+    }
+}

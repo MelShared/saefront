@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@font-face {
+  font-family: "RotisSans";
+  src: url("/src/assets/fonts/rotis-sans-serif-std-wisabo/RotisSansSerifStd.otf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+$fonts: (
+  "Inter": "Inter",
+  "Rotis": "RotisSans",
+  "Poppins": "Poppins",
+);
+
+$breakpoints: (
+  xxs: 320px,  // Teléfonos pequeños (iPhone SE, Android compactos)
+  xs: 480px,   // Teléfonos normales
+  sm: 768px,   // Tablets en modo vertical
+  md: 1024px,  // Tablets en modo horizontal / laptops pequeños
+  lg: 1280px,  // Laptops
+  xl: 1440px,  // Monitores grandes
+  xxl: 1920px  // Pantallas 1080p o más grandes
+);
+
+$colors: (
+  "primary": #f36e36,
+  "white": #f5f0f0,
+  "white-hover": #e9e4e4,
+  "black": #292727,
+  "black-hover": #3e3b3b,
+  "line": #545252,
+  "border": #e1e1e1,
+  "grey": #c8c8c8,
+  "green": #c9f1a1,
+  "green-text": #5bb006,
+  "green-num": #0cb02f,
+  "red": #fcb3b3,
+  "red-text": #f34949,
+  "blue": #007e95,
+  "blue-light": #038fc1,
+  "blue-box": #a1d6f1,
+  "blue-text": #2b68d9,
+);

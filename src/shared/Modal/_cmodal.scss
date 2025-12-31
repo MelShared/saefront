@@ -1,0 +1,153 @@
+@use "../../sass/tools/mixins" as mixin;
+@use "../../sass/base/variables" as variable;
+
+.CModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    @include mixin.flex();
+    font-family: map-get(variable.$fonts, "text");
+    z-index: 1000;
+    padding: 1rem;
+
+    &-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: map-get(variable.$colors, "white");
+        opacity: 0.4;
+    }
+
+    &__image {
+        width: 80px;
+        height: 80px;
+
+        @include mixin.breakpoint(md) {
+            width: 60px;
+            height: 60px;
+        }
+    }
+
+    &__content {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 0.8125rem;
+        z-index: 1001;
+        @include mixin.flex(space-around, center, column);
+        gap: 2rem;
+        max-width: 500px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+
+        @include mixin.breakpoint(md) {
+            padding: 1rem;
+            gap: 1.5rem;
+            max-width: 95%;
+            max-height: 80vh;
+            border-radius: 0.5rem;
+        }
+
+        @include mixin.breakpoint(sm) {
+            padding: 0.75rem;
+            gap: 1rem;
+            max-height: 85vh;
+        }
+
+        &--header {
+            @include mixin.flex(center, center, column);
+            font-size: 1.5625em;
+            font-weight: 700;
+            gap: 1.25rem;
+
+            @include mixin.breakpoint(md) {
+                font-size: 1.25em;
+                gap: 1rem;
+            }
+        }
+
+        &--h2 {
+            text-align: center;
+            color: map-get(variable.$colors, "primary");
+            margin: 0;
+
+            @include mixin.breakpoint(md) {
+                font-size: 1.1em;
+                line-height: 1.3;
+            }
+        }
+
+        &--body {
+            margin-bottom: 1rem;
+            font-size: 1.25em;
+            text-align: center;
+            width: 100%;
+
+            @include mixin.breakpoint(md) {
+                font-size: 1em;
+                margin-bottom: 0.75rem;
+                line-height: 1.4;
+            }
+
+            p {
+                margin: 0;
+                word-wrap: break-word;
+            }
+        }
+
+        &--wrapper {
+            width: 100%;
+        }
+
+        &--footer {
+            @include mixin.flex(space-evenly);
+            width: 100%;
+            gap: 1rem;
+
+            @include mixin.breakpoint(md) {
+                @include mixin.flex(center, center, column);
+                gap: 0.75rem;
+            }
+
+            // Make buttons full width on mobile
+            @include mixin.breakpoint(md) {
+                >* {
+                    width: 100%;
+                    max-width: 250px;
+                }
+            }
+        }
+    }
+}
+
+.CModal--large .CModal__content {
+    width: 70vw !important;
+    height: 90vh !important;
+    max-width: 70vw !important;
+    max-height: 90vh !important;
+    min-width: 320px;
+    min-height: 320px;
+}
+
+.CModal__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: map-get(variable.$colors, "text-secondary");
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.2s;
+
+    &:hover {
+        color: map-get(variable.$colors, "primary");
+    }
+}
+
+.CModal__content--header {
+    position: relative;
+}

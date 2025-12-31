@@ -1,0 +1,6 @@
+@use "/src/sass/tools/mixins" as mixin;
+
+.RequestForm{
+    @include mixin.flex(flex-start, center, column);
+    gap: .5rem;
+}

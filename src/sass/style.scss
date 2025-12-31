@@ -1,0 +1,13 @@
+@use "./base/reset";
+
+@forward "../shared/shared_styles";
+
+@forward "../Admin/sass/style.admin.scss";
+@forward "../Member/sass/style.member.scss";
+@forward "../Login/sass/style.login.scss";
+
+@forward "./view/Payment/payment_view";
+@forward "./view/Payment/payment_options";
+@forward "./view/Payment/paymentform_royalties";
+@forward "./view/Payment/payment_application";
+@forward "./view/Payment/payment_upload";

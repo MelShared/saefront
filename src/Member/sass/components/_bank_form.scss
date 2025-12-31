@@ -1,0 +1,6 @@
+@use "/src/sass/tools/mixins" as mixin;
+
+.BankForm{
+    @include mixin.flex(flex-start, flex-start, column);
+    gap: .5rem;
+}

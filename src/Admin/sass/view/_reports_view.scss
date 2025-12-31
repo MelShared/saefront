@@ -1,0 +1,11 @@
+@use "/src/sass/base/variables" as variable;
+@use "/src/sass/tools/mixins" as mixin;
+
+.ReportsView {
+  height: 80vh;
+  @include mixin.flex(flex-start, center, column);
+  &__content {
+    height: 100%;
+    width: 90%;
+  }
+}

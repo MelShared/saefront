@@ -1,0 +1,272 @@
+@use "../../sass/tools/mixins" as mixin;
+@use "../../sass/base/variables" as variable;
+
+.CTable {
+    font-family: map-get(variable.$fonts, "text");
+    font-size: 0.9375em;
+    overflow-x: auto;
+
+    &-scroll-hint {
+        display: none;
+
+        @include mixin.breakpoint(md) {
+            display: block;
+            text-align: center;
+            font-size: 0.75rem;
+            color: map-get(variable.$colors, "text-secondary");
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+    }
+
+    &--wrapper {
+        max-height: 25rem;
+        min-width: max-content;
+        overflow-y: auto;
+        display: block;
+    }
+
+    &-input {
+        padding: 0.1875rem;
+        border: 2px solid map-get(variable.$colors, "border");
+        border-radius: 2px;
+
+        @include mixin.breakpoint(md) {
+            padding: 0.125rem;
+            font-size: 0.8rem;
+            min-width: 80px;
+        }
+    }
+
+    &-filter-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.125rem;
+        font-size: 0.875rem;
+        color: map-get(variable.$colors, "primary");
+
+        @include mixin.breakpoint(md) {
+            font-size: 0.75rem;
+        }
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    &.tabla-estado {
+        @include mixin.breakpoint(md) {
+            width: 300vw;
+        }
+    }
+
+    &-table {
+        width: 100%;
+
+        @include mixin.breakpoint(md) {
+            min-width: 700px;
+            font-size: 0.85em;
+        }
+
+        &--img {
+            width: 1.25rem;
+            height: 1.25rem;
+
+            @include mixin.breakpoint(md) {
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+
+        &--thead {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-top: 2px solid map-get(variable.$colors, "border");
+        }
+
+        &--head {
+            @include mixin.flex;
+            gap: 0.3125rem;
+
+            @include mixin.breakpoint(md) {
+                gap: 0.1875rem;
+                flex-wrap: nowrap;
+            }
+        }
+
+        &--th {
+            padding: 0.5rem;
+            align-items: center;
+
+            @include mixin.breakpoint(md) {
+                padding: 0.25rem 0.125rem;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+
+            &_check {
+                @include mixin.flex();
+                gap: 5px;
+
+                @include mixin.breakpoint(md) {
+                    gap: 2px;
+                }
+            }
+        }
+
+        &--tbody {
+            display: block;
+            max-height: 25rem;
+            overflow-y: auto;
+            text-align: center;
+            width: 100%;
+
+            @include mixin.breakpoint(md) {
+                max-height: 20rem;
+            }
+        }
+
+        &--tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        &--td {
+            border-top: 2px solid map-get(variable.$colors, "border");
+            padding: 0.5rem;
+            vertical-align: middle;
+            word-break: break-word;
+
+            @include mixin.breakpoint(md) {
+                padding: 0.375rem 0.125rem;
+                font-size: 0.8rem;
+                line-height: 1.2;
+            }
+
+            &-center {
+                @include mixin.flex;
+            }
+        }
+    }
+
+    &-status {
+        @include mixin.flex();
+
+        &--paid,
+        &--approved,
+        &--rejected,
+        &--inprocess {
+            border-radius: 0.5rem;
+            height: 2.375rem;
+            font-weight: 600;
+            padding: 0 0.5rem;
+
+            @include mixin.breakpoint(md) {
+                height: 1.875rem;
+                font-size: 0.7rem;
+                padding: 0 0.25rem;
+            }
+        }
+
+        &--approved {
+            background-color: #FFF3CD;
+            color: #856404;
+            border: 1px solid #FFEAA7;
+        }
+
+        &--paid {
+            background-color: map-get(variable.$colors, "green");
+            color: map-get(variable.$colors, "green-text");
+        }
+
+        &--rejected {
+            background-color: map-get(variable.$colors, "red");
+            color: map-get(variable.$colors, "red-text");
+        }
+
+        &--inprocess {
+            background-color: map-get(variable.$colors, "blue-box");
+            color: map-get(variable.$colors, "blue-text");
+        }
+    }
+
+    &-pagination {
+        @include mixin.flex(space-between);
+        align-items: center;
+        padding: 1rem 0.625rem;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        border-top: 1px solid map-get(variable.$colors, "border");
+
+        @include mixin.breakpoint(md) {
+            @include mixin.flex(space-between);
+            padding: 1rem 0.5rem;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-direction: column;
+        }
+
+        &--info {
+            font-size: 0.875rem;
+            color: map-get(variable.$colors, "text-secondary");
+            font-weight: 500;
+
+            @include mixin.breakpoint(md) {
+                font-size: 0.75rem;
+                margin-bottom: 0.5rem;
+                order: 2;
+            }
+        }
+
+        &--controls {
+            @include mixin.flex(center);
+            gap: 0.625rem;
+
+            @include mixin.breakpoint(md) {
+                gap: 0.5rem;
+                order: 1;
+            }
+        }
+
+        &--num {
+            @include mixin.flex();
+            border: 2px solid map-get(variable.$colors, "border");
+            width: 2.25rem;
+            height: 2.25rem;
+            background-color: map-get(variable.$colors, "white");
+
+            @include mixin.breakpoint(md) {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        &--arrow {
+            padding: 0.5rem 1rem;
+            border: 1px solid map-get(variable.$colors, "border");
+            background-color: map-get(variable.$colors, "white");
+            border-radius: 0.25rem;
+            transition: all 0.2s ease;
+
+            @include mixin.breakpoint(md) {
+                font-size: 0.8rem;
+                padding: 0.375rem 0.75rem;
+            }
+
+            &:hover:not(:disabled) {
+                cursor: pointer;
+                background-color: map-get(variable.$colors, "primary");
+                color: white;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+}

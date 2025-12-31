@@ -1,0 +1,47 @@
+@use "../../tools/mixins" as mixin;
+@use "../../base/variables" as variable;
+
+.PaymentApplication {
+    padding: 0 3rem 0 3rem;
+
+    &__section {
+        &--right {
+            @include mixin.flex(flex-end);
+            padding: 1.875rem 0 1.875rem 0;
+        }
+
+        &--exit {
+            @include mixin.flex();
+            padding: 3.125rem 0 3.125rem 0;
+        }
+    }
+}
+
+.PaymentApplication__section--right {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+
+    .PaymentApplication__section--dropdown {
+        display: flex;
+        align-items: center;
+    }
+
+    .PaymentApplication__section--dropdown select {
+        padding: 0.375rem 1.5rem 0.375rem 0.75rem;
+        border: 1.5px solid map-get(variable.$colors, "border");
+        border-radius: 0.375rem;
+        background-color: map-get(variable.$colors, "white");
+        font-size: 1rem;
+        color: map-get(variable.$colors, "text-secondary");
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &:hover,
+        &:focus {
+            border-color: map-get(variable.$colors, "primary");
+            box-shadow: 0 0 0 2px rgba(map-get(variable.$colors, "primary"), 0.15);
+            outline: none;
+        }
+    }
+}

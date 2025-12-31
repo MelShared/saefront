@@ -1,0 +1,113 @@
+@use "../../tools/mixins" as mixin;
+@use "../../base/variables" as variable;
+
+.PaymentForm {
+    height: 100vh;
+    font-family: map-get(variable.$fonts, "Poppins");
+
+    &__section {
+        @include mixin.flex(flex-start, center);
+        height: 60%;
+        padding: 0 0.625rem 0 0.625rem;
+
+        @include mixin.breakpoint(md) {
+            @include mixin.flex(flex-start, flex-start, column); // Changed to column layout for mobile
+            padding: 1rem;
+            height: 80%;
+        }
+    }
+
+    &__form {
+        height: 70%;
+        width: 100%;
+        @include mixin.flex(space-around, flex-start);
+
+        @include mixin.breakpoint(md) {
+            @include mixin.flex(flex-start, center, column);
+            gap: 1.5rem;
+            height: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-top: 2rem;
+        }
+
+        &--back {
+            height: 6.875rem;
+            width: 4.875rem;
+
+            @include mixin.breakpoint(md) {
+                height: 2.5rem;
+                width: 2.5rem;
+                position: absolute;
+                top: 2.5rem;
+                left: 0.7rem;
+                z-index: 10;
+                margin-bottom: 0;
+            }
+        }
+
+        &--back:hover {
+            cursor: pointer;
+        }
+
+        &--data {
+            @include mixin.flex(center, flex-start, column);
+            gap: 0.625rem;
+
+            @include mixin.breakpoint(md) {
+                width: 100%;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+
+        &--h3 {
+            font-size: 1.25em;
+            color: map-get(variable.$colors, "primary");
+
+            @include mixin.breakpoint(md) {
+                text-align: center;
+                font-size: 1.1em;
+            }
+        }
+
+        &--actions {
+            @include mixin.flex(center, center, column);
+            padding: 10px;
+            gap: 0.625rem;
+            margin: 0 auto 0 auto;
+
+            @include mixin.breakpoint(md) {
+                width: 100%;
+                padding: 1rem;
+                gap: 1rem;
+            }
+        }
+
+        &--span {
+            font-size: 0.75em;
+            color: map-get(variable.$colors, "primary");
+            width: 17.0625rem;
+            text-align: center;
+
+            @include mixin.breakpoint(md) {
+                width: 100%;
+                font-size: 0.85em;
+                line-height: 1.4;
+            }
+        }
+
+        &--buttons {
+            @include mixin.flex();
+            gap: 3.125rem;
+            padding: 1.25rem;
+
+            @include mixin.breakpoint(md) {
+                @include mixin.flex(center, center, column);
+                gap: 1rem;
+                padding: 1rem;
+                width: 100%;
+            }
+        }
+    }
+}

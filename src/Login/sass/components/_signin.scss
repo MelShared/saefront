@@ -1,0 +1,28 @@
+@use "/src/sass/base/variables" as variable;
+@use "/src/sass/tools/mixins" as mixin;
+
+.SignIn {
+  @include mixin.flex(center, center, column);
+  height: 100vh;
+  font-family: map-get(variable.$fonts, "Inter");
+  gap: 3.125rem;
+  &__form {
+    @include mixin.flex(center, center, column);
+    gap: 10px;
+  }
+  &-h2 {
+    @include mixin.breakpoint(xs){
+      width: 100%;
+    }
+    text-align: center;
+    line-height: 3.4375rem;
+    font-size: 3.75em;
+    font-weight: 600;
+  }
+
+	@media (max-width: 900px) {
+		&-h2{
+			font-size: 2.75em;
+		}
+	}
+}
